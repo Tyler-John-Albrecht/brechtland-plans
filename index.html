@@ -488,6 +488,30 @@
     document.querySelectorAll('.price-card').forEach(c => c.classList.remove('active'));
     card.classList.add('active');
   }
+
+  // Rep credit: a rep's link (plans.brechtland.com/?repId=...) passes their ID
+  // to Stripe as client_reference_id, so the sale auto credits to them in the
+  // CRM. Remembered on this device for 30 days in case the customer comes back
+  // later through the plain link.
+  (function () {
+    var KEY = 'brechtland_rep', DAYS = 30, rep = '';
+    try {
+      var fromUrl = new URLSearchParams(location.search).get('repId') || '';
+      if (/^[A-Za-z0-9_-]{1,128}$/.test(fromUrl)) {
+        rep = fromUrl;
+        localStorage.setItem(KEY, JSON.stringify({ id: rep, at: Date.now() }));
+      } else {
+        var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+        if (saved && saved.id && Date.now() - saved.at < DAYS * 864e5) rep = saved.id;
+      }
+    } catch (e) {}
+    if (!rep) return;
+    document.querySelectorAll('a[href*="buy.stripe.com"]').forEach(function (a) {
+      var u = new URL(a.href);
+      u.searchParams.set('client_reference_id', rep);
+      a.href = u.toString();
+    });
+  })();
 </script>
 
 </body>
