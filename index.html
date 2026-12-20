@@ -298,7 +298,7 @@
     box-shadow:0 0 20px rgba(6,182,212,0.15);
   }
 
-  /* ── TABS (Website Plans / Email Automation) ── */
+  /* ── TABS (Website Plans / 24/7 Text & Booking Assistant) ── */
   .plan-tabs{display:flex;justify-content:center;gap:6px;margin:0 auto 46px;padding:5px;width:max-content;max-width:100%;
     background:var(--bg-card);border:1px solid var(--border-glow);border-radius:14px;}
   .plan-tab{font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
@@ -338,7 +338,7 @@
       <!-- Tabs -->
       <div class="plan-tabs" role="tablist" aria-label="Brechtland plans">
         <button class="plan-tab on" role="tab" id="tabBtnWebsite" aria-selected="true" aria-controls="tabWebsite" onclick="showTab('website')">Website Plans</button>
-        <button class="plan-tab" role="tab" id="tabBtnAutomation" aria-selected="false" aria-controls="tabAutomation" onclick="showTab('automation')">Email Automation</button>
+        <button class="plan-tab" role="tab" id="tabBtnAutomation" aria-selected="false" aria-controls="tabAutomation" onclick="showTab('automation')">24/7 Text &amp; Booking Assistant</button>
       </div>
 
       <div class="tab-panel" id="tabWebsite" role="tabpanel" aria-labelledby="tabBtnWebsite">
@@ -501,22 +501,22 @@
       </div><!-- /pricing-grid -->
       </div><!-- /tabWebsite -->
 
-      <!-- ═══ EMAIL AUTOMATION ═══ -->
+      <!-- ═══ 24/7 TEXT & BOOKING ASSISTANT ═══ -->
       <div class="tab-panel" id="tabAutomation" role="tabpanel" aria-labelledby="tabBtnAutomation" hidden>
         <div class="pricing-header">
-          <span class="pricing-label">Email Automation</span>
+          <span class="pricing-label">24/7 Text &amp; Booking Assistant</span>
           <h2 class="pricing-title">Every Lead Answered. Every Job Booked.</h2>
-          <p class="pricing-subtitle">Your own AI booking assistant, built around your shop. It replies to every lead in under a minute, books the job, and keeps customers coming back while you work.</p>
+          <p class="pricing-subtitle">Your own AI booking assistant, built around your shop. It texts back every missed call, replies to every lead in under a minute, books the job, and keeps customers coming back while you work.</p>
         </div>
 
         <div class="pricing-grid two">
 
-          <!-- EMAIL AUTOMATION -->
+          <!-- 24/7 TEXT & BOOKING ASSISTANT -->
           <div class="price-card" onclick="selectCard(this)">
             <div class="selected-tag">Selected</div>
             <div class="card-tier">Done For You</div>
-            <div class="card-name">Email Automation</div>
-            <div class="card-desc">Texts and emails your leads and past customers in your shop's voice, and books the jobs for you.</div>
+            <div class="card-name">24/7 Text &amp; Booking Assistant</div>
+            <div class="card-desc">Texts back your missed calls, follows up with leads and past customers in your shop's voice, and books the jobs for you.</div>
             <div class="price-row">
               <span class="price-dollar">$</span>
               <span class="price-amount">397</span>
@@ -526,6 +526,11 @@
             <div class="card-divider"></div>
             <div class="features-label">What's Included</div>
             <ul class="feature-list">
+              <li>
+                <span class="feature-dot dot-cyan"></span>
+                <span class="feature-text">Texts back every missed call in seconds</span>
+                <span class="feature-tip">Miss a call while you're on a job? The caller gets a text back in seconds, so they book with you instead of calling the next shop.</span>
+              </li>
               <li>
                 <span class="feature-dot dot-cyan"></span>
                 <span class="feature-text">Replies to every lead in under a minute</span>
@@ -582,8 +587,8 @@
             <ul class="feature-list">
               <li>
                 <span class="feature-dot dot-magenta"></span>
-                <span class="feature-text">Everything in Email Automation</span>
-                <span class="feature-tip">Instant replies, quotes, booking, reminders, no show follow ups, review requests and win backs. All of it.</span>
+                <span class="feature-text">Everything in the 24/7 Assistant</span>
+                <span class="feature-tip">Missed call text back, instant replies, quotes, booking, reminders, no show follow ups, review requests and win backs. All of it.</span>
               </li>
               <li>
                 <span class="feature-dot dot-magenta"></span>
@@ -615,7 +620,7 @@
 </div><!-- /sa-page-wrap -->
 
 <script>
-  // Email Automation payment links. Until the Stripe links are added here,
+  // 24/7 Text & Booking Assistant payment links. Until the Stripe links are added here,
   // Get Started opens a text to Tyler instead.
   var AUTOMATION_LINKS = {
     automation: 'https://buy.stripe.com/7sY8wRdxi1ky6kP8tr3Ru0t',        // $397/mo + $497 setup, one checkout
@@ -625,14 +630,14 @@
     var link = AUTOMATION_LINKS[a.getAttribute('data-plan')];
     if (link) { a.href = link; return; }
     var msg = a.getAttribute('data-plan') === 'automation_client'
-      ? 'Hi Tyler, I have a Brechtland site and want Email Automation at the client rate.'
-      : 'Hi Tyler, I want Email Automation for my shop.';
+      ? 'Hi Tyler, I have a Brechtland site and want the 24/7 Text & Booking Assistant at the client rate.'
+      : 'Hi Tyler, I want the 24/7 Text & Booking Assistant for my shop.';
     a.href = 'sms:+19895011397?&body=' + encodeURIComponent(msg);
     a.removeAttribute('target');
   });
 
-  // Tabs: Website Plans / Email Automation (plans.brechtland.com/#automation opens the second)
-  var TAB_TITLES = { website: 'Brechtland — Website Plans', automation: 'Brechtland — Email Automation' };
+  // Tabs: Website Plans / 24/7 Text & Booking Assistant (plans.brechtland.com/#automation opens the second)
+  var TAB_TITLES = { website: 'Brechtland — Website Plans', automation: 'Brechtland — 24/7 Text & Booking Assistant' };
   function showTab(name, keepHash) {
     if (!TAB_TITLES[name]) name = 'website';
     ['website', 'automation'].forEach(function (t) {
