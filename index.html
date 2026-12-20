@@ -298,6 +298,21 @@
     box-shadow:0 0 20px rgba(6,182,212,0.15);
   }
 
+  /* ── TABS (Website Plans / Email Automation) ── */
+  .plan-tabs{display:flex;justify-content:center;gap:6px;margin:0 auto 46px;padding:5px;width:max-content;max-width:100%;
+    background:var(--bg-card);border:1px solid var(--border-glow);border-radius:14px;}
+  .plan-tab{font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+    padding:11px 20px;border-radius:10px;border:0;background:transparent;color:var(--text-muted);cursor:pointer;transition:all .25s;white-space:nowrap;}
+  .plan-tab:hover{color:var(--text-primary);}
+  .plan-tab.on{background:linear-gradient(135deg,var(--purple),var(--magenta));color:#fff;box-shadow:0 4px 20px rgba(124,58,237,0.3);}
+  .plan-tab:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;}
+  @media(max-width:480px){.plan-tab{padding:10px 12px;font-size:10px;letter-spacing:1px}}
+  .tab-panel[hidden]{display:none;}
+  .pricing-grid.two{grid-template-columns:repeat(2,1fr);max-width:780px;margin:0 auto;}
+  @media(max-width:820px){.pricing-grid.two{grid-template-columns:1fr;max-width:440px}}
+  .plan-footnote{text-align:center;font-size:13px;color:var(--text-muted);line-height:1.7;max-width:620px;margin:34px auto 0;}
+  .plan-footnote b{color:var(--text-secondary);font-weight:600;}
+
   /* ── PRINT ── */
   @media print{
     .sa-topbar{display:none !important;}
@@ -320,6 +335,13 @@
   <section class="pricing-section">
     <div class="pricing-inner">
 
+      <!-- Tabs -->
+      <div class="plan-tabs" role="tablist" aria-label="Brechtland plans">
+        <button class="plan-tab on" role="tab" id="tabBtnWebsite" aria-selected="true" aria-controls="tabWebsite" onclick="showTab('website')">Website Plans</button>
+        <button class="plan-tab" role="tab" id="tabBtnAutomation" aria-selected="false" aria-controls="tabAutomation" onclick="showTab('automation')">Email Automation</button>
+      </div>
+
+      <div class="tab-panel" id="tabWebsite" role="tabpanel" aria-labelledby="tabBtnWebsite">
       <!-- Header -->
       <div class="pricing-header">
         <span class="pricing-label">Website Service Plans</span>
@@ -477,6 +499,115 @@
         </div>
 
       </div><!-- /pricing-grid -->
+      </div><!-- /tabWebsite -->
+
+      <!-- ═══ EMAIL AUTOMATION ═══ -->
+      <div class="tab-panel" id="tabAutomation" role="tabpanel" aria-labelledby="tabBtnAutomation" hidden>
+        <div class="pricing-header">
+          <span class="pricing-label">Email Automation</span>
+          <h2 class="pricing-title">Every Lead Answered. Every Job Booked.</h2>
+          <p class="pricing-subtitle">Your own AI booking assistant, built around your shop. It replies to every lead in under a minute, books the job, and keeps customers coming back while you work.</p>
+        </div>
+
+        <div class="pricing-grid two">
+
+          <!-- EMAIL AUTOMATION -->
+          <div class="price-card" onclick="selectCard(this)">
+            <div class="selected-tag">Selected</div>
+            <div class="card-tier">Done For You</div>
+            <div class="card-name">Email Automation</div>
+            <div class="card-desc">Texts and emails your leads and past customers in your shop's voice, and books the jobs for you.</div>
+            <div class="price-row">
+              <span class="price-dollar">$</span>
+              <span class="price-amount">397</span>
+              <span class="price-period">/mo</span>
+            </div>
+            <div class="price-note">Plus $497 one-time setup · About 2 extra details a month pays for it</div>
+            <div class="card-divider"></div>
+            <div class="features-label">What's Included</div>
+            <ul class="feature-list">
+              <li>
+                <span class="feature-dot dot-cyan"></span>
+                <span class="feature-text">Replies to every lead in under a minute</span>
+                <span class="feature-tip">New leads get a text and email back right away, day or night, so the job doesn't go to whoever answered first.</span>
+              </li>
+              <li>
+                <span class="feature-dot dot-cyan"></span>
+                <span class="feature-text">Answers questions and quotes your prices</span>
+                <span class="feature-tip">Trained on your services, prices, policies and FAQs, and it talks like your shop. Anything it isn't sure about goes to you.</span>
+              </li>
+              <li>
+                <span class="feature-dot dot-cyan"></span>
+                <span class="feature-text">Books jobs on your calendar</span>
+                <span class="feature-tip">Offers real open times and locks in the booking with the details you need: vehicle, address, condition and photos.</span>
+              </li>
+              <li>
+                <span class="feature-dot dot-cyan"></span>
+                <span class="feature-text">Reminders and no show follow ups</span>
+                <span class="feature-tip">Reminds customers before the job and follows up with no shows to reschedule, instead of letting them disappear.</span>
+              </li>
+              <li>
+                <span class="feature-dot dot-cyan"></span>
+                <span class="feature-text">Review requests after every job</span>
+                <span class="feature-tip">Asks happy customers for a Google review at the right moment, so your rating keeps climbing.</span>
+              </li>
+              <li>
+                <span class="feature-dot dot-cyan"></span>
+                <span class="feature-text">Brings past customers back</span>
+                <span class="feature-tip">Rebook reminders for your regulars and win back offers for customers you haven't seen in months.</span>
+              </li>
+              <li>
+                <span class="feature-dot dot-cyan"></span>
+                <span class="feature-text">You step in when it counts</span>
+                <span class="feature-tip">Upset customer, big job or custom quote: it alerts you right away and hands you the conversation.</span>
+              </li>
+            </ul>
+            <a href="" data-plan="automation" class="card-cta cta-cyan" target="_blank">Get Started</a>
+          </div>
+
+          <!-- WEBSITE CLIENT RATE -->
+          <div class="price-card popular" onclick="selectCard(this)">
+            <div class="popular-tag">Best Value</div>
+            <div class="card-tier">Brechtland Website Clients</div>
+            <div class="card-name">Client Rate</div>
+            <div class="card-desc">Already have a Brechtland website? Get the same assistant for less, with no setup fee.</div>
+            <div class="price-row">
+              <span class="price-dollar">$</span>
+              <span class="price-amount">297</span>
+              <span class="price-period">/mo</span>
+            </div>
+            <div class="price-note">No setup fee · For Brechtland website clients</div>
+            <div class="card-divider"></div>
+            <div class="features-label">What's Included</div>
+            <ul class="feature-list">
+              <li>
+                <span class="feature-dot dot-magenta"></span>
+                <span class="feature-text">Everything in Email Automation</span>
+                <span class="feature-tip">Instant replies, quotes, booking, reminders, no show follow ups, review requests and win backs. All of it.</span>
+              </li>
+              <li>
+                <span class="feature-dot dot-magenta"></span>
+                <span class="feature-text">$497 setup fee waived</span>
+                <span class="feature-tip">We already know your business from building your site, so setup is on us.</span>
+              </li>
+              <li>
+                <span class="feature-dot dot-magenta"></span>
+                <span class="feature-text">Plugged into your Brechtland site</span>
+                <span class="feature-tip">Your website's quote form feeds your assistant, so every web lead gets a reply in under a minute.</span>
+              </li>
+              <li>
+                <span class="feature-dot dot-magenta"></span>
+                <span class="feature-text">Priority support, call or text anytime</span>
+                <span class="feature-tip">A direct line to us. No tickets and no call center, just a real answer, fast.</span>
+              </li>
+            </ul>
+            <a href="" data-plan="automation_client" class="card-cta cta-solid" target="_blank">Get Started</a>
+          </div>
+
+        </div><!-- /pricing-grid two -->
+
+        <p class="plan-footnote"><b>Live in about 2 to 3 weeks.</b> Phone carriers approve every business texting number before it can text customers. We start that the day you sign up, and build your assistant from your questionnaire while we wait.</p>
+      </div><!-- /tabAutomation -->
 
     </div><!-- /pricing-inner -->
   </section>
@@ -484,6 +615,39 @@
 </div><!-- /sa-page-wrap -->
 
 <script>
+  // Email Automation payment links. Until the Stripe links are added here,
+  // Get Started opens a text to Tyler instead.
+  var AUTOMATION_LINKS = {
+    automation: '',        // $397/mo + $497 setup
+    automation_client: ''  // $297/mo, Brechtland website clients
+  };
+  document.querySelectorAll('a[data-plan]').forEach(function (a) {
+    var link = AUTOMATION_LINKS[a.getAttribute('data-plan')];
+    if (link) { a.href = link; return; }
+    var msg = a.getAttribute('data-plan') === 'automation_client'
+      ? 'Hi Tyler, I have a Brechtland site and want Email Automation at the client rate.'
+      : 'Hi Tyler, I want Email Automation for my shop.';
+    a.href = 'sms:+19895011397?&body=' + encodeURIComponent(msg);
+    a.removeAttribute('target');
+  });
+
+  // Tabs: Website Plans / Email Automation (plans.brechtland.com/#automation opens the second)
+  var TAB_TITLES = { website: 'Brechtland — Website Plans', automation: 'Brechtland — Email Automation' };
+  function showTab(name, keepHash) {
+    if (!TAB_TITLES[name]) name = 'website';
+    ['website', 'automation'].forEach(function (t) {
+      var on = t === name, id = t.charAt(0).toUpperCase() + t.slice(1);
+      document.getElementById('tab' + id).hidden = !on;
+      var b = document.getElementById('tabBtn' + id);
+      b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    document.title = TAB_TITLES[name];
+    document.querySelector('.sa-topbar h3').textContent = '📋 ' + TAB_TITLES[name];
+    if (!keepHash) try { history.replaceState(null, '', location.pathname + location.search + (name === 'automation' ? '#automation' : '')); } catch (e) {}
+  }
+  showTab(location.hash === '#automation' ? 'automation' : 'website', true);
+  window.addEventListener('hashchange', function () { showTab(location.hash === '#automation' ? 'automation' : 'website', true); });
+
   function selectCard(card) {
     document.querySelectorAll('.price-card').forEach(c => c.classList.remove('active'));
     card.classList.add('active');
