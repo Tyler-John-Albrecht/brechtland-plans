@@ -55,8 +55,6 @@ h1,h2,h3{font-weight:800;line-height:.95;letter-spacing:-.022em;word-spacing:.09
 @media (max-width:767px){.wrap{padding:0 20px}.price-card,.price-card:first-child,.price-card:last-child{padding-left:20px;padding-right:20px}.pricing-title{font-size:clamp(44px,12.6vw,76px)}.brand{font-size:18px}.sa-topbar .wrap{min-height:62px;gap:12px}.sa-topbar .tel{display:none}.btn-print{margin-left:auto;font-size:16px;padding:0 14px}.plan-tabs{display:flex}.plan-tab{flex:1;padding:6px 10px;font-size:16px}.plan-footnote{padding-left:20px;padding-right:20px;font-size:18px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{@page{margin:12mm}*{color:#0A1220!important}html,body{background:#fff}.plan-tabs,.card-cta,.tel,.btn-print,.feature-text::after{display:none!important}.sa-topbar{position:static;background:none}.brand img{filter:invert(1)}.price-card::before{display:none}.price-card,.price-card:first-child,.price-card:last-child{padding:12px 14px;border:1px solid #9AA7B8}.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr)}.pricing-grid.two{grid-template-columns:repeat(2,1fr)}.pricing-header{padding:10px 0 16px}.pricing-title{font-size:34px}.pricing-subtitle,.card-desc,.price-note,.plan-footnote{font-size:12px}.card-name{font-size:18px}.price-amount{font-size:44px}.price-dollar{font-size:22px}.popular-tag{position:static;font-size:12px}.features-label{margin-top:10px;font-size:12px}.feature-text{min-height:0;padding:4px 0 0;font-size:12px}.feature-tip{display:block;font-size:10.5px;padding:2px 0 5px}.plan-footnote{padding:14px 0}.wrap{padding:0}}
-.brand .nm-t{white-space:pre}.brand .nm-t::after{content:'_';display:inline-block;margin-left:1px;opacity:0}.brand.typing .nm-t::after{opacity:1}.brand.rest .nm-t::after{animation:cur .8s steps(1) infinite}@keyframes cur{0%{opacity:1}50%{opacity:0}}
-@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.brand{padding-right:16px}.brand img{transform-origin:0 50%;transition:transform .26s cubic-bezier(.23,1,.32,1)}.brand.shut img{transform:scale(1.42)}}
 .brand .nm-t{white-space:pre}.brand .nm-t::after{content:'_';position:absolute;margin-left:1px;opacity:0}.brand.typing .nm-t::after{opacity:1}.brand.rest .nm-t::after{animation:cur .8s steps(1) infinite}@keyframes cur{0%{opacity:1}50%{opacity:0}}
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.brand{padding-right:16px}.brand img{transform-origin:0 50%;transition:transform .26s cubic-bezier(.23,1,.32,1)}.brand.shut img{transform:scale(1.42)}}
 </style>
@@ -79,20 +77,6 @@ h1,h2,h3{font-weight:800;line-height:.95;letter-spacing:-.022em;word-spacing:.09
   var N='Brechtland',s=document.createElement('span'),n=0,to=0,t=0,hold=0,mouse=matchMedia('(hover:hover) and (pointer:fine)').matches;
   b.setAttribute('aria-label',N);s.className='nm-t';s.setAttribute('aria-hidden','true');[].slice.call(b.childNodes).forEach(function(c){if(c.nodeType===3)c.remove();});b.append(s);
   if(!mouse){s.textContent=N;s.style.minWidth=Math.ceil(s.getBoundingClientRect().width)+'px';s.textContent='';}
-  function cls(c,on){b.classList.toggle(c,on);}
-  function step(){t=0;if(n!==to){n+=n<to?1:-1;s.textContent=N.slice(0,n);}if(n!==to)t=setTimeout(step,to>n?38:20);else{cls('typing',false);cls('rest',n>0);if(!n)cls('shut',mouse);else if(!mouse)setTimeout(function(){cls('rest',false);},1600);}}
-  function go(v){to=v;if(v)cls('shut',false);cls('rest',false);cls('typing',n!==to);if(!t)t=setTimeout(step,v&&!n?90:0);}
-  cls('shut',mouse);hold=setTimeout(function(){go(N.length);if(mouse)hold=setTimeout(function(){go(0);},2300);},600);
-  if(!mouse)return;function open(){clearTimeout(hold);go(N.length);}function shut(){clearTimeout(hold);hold=setTimeout(function(){go(0);},140);}
-  b.addEventListener('mouseenter',open);b.addEventListener('mouseleave',shut);b.addEventListener('focus',open);b.addEventListener('blur',shut);
-})();
-</script>
-<script>
-/* The logo types its own name. Hover: the mark shrinks and the name types out; leave: it backspaces. Phones: types once, then stays. */
-(function(){
-  var b=document.querySelector('header .brand,.sa-topbar .brand');if(!b||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  var N='Brechtland',s=document.createElement('span'),n=0,to=0,t=0,hold=0,mouse=matchMedia('(hover:hover) and (pointer:fine)').matches;
-  b.setAttribute('aria-label',N);s.className='nm-t';s.setAttribute('aria-hidden','true');[].slice.call(b.childNodes).forEach(function(c){if(c.nodeType===3)c.remove();});b.append(s);
   function cls(c,on){b.classList.toggle(c,on);}
   function step(){t=0;if(n!==to){n+=n<to?1:-1;s.textContent=N.slice(0,n);}if(n!==to)t=setTimeout(step,to>n?38:20);else{cls('typing',false);cls('rest',n>0);if(!n)cls('shut',mouse);else if(!mouse)setTimeout(function(){cls('rest',false);},1600);}}
   function go(v){to=v;if(v)cls('shut',false);cls('rest',false);cls('typing',n!==to);if(!t)t=setTimeout(step,v&&!n?90:0);}
