@@ -3,322 +3,60 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAA" width="28" height="28">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<meta name="theme-color" content="#05080F">
 <title>Brechtland — Website Plans</title>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
 <style>
-  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+/* Same look as brechtland.com: change it there first, then here */
+:root{--ink:#05080F;--night:#070D1A;--day:#E6EDF5;--paper:#F3F7FB;--dink:#0A1220;--ddim:#45536A;--dline:rgba(10,18,32,.16);--text:#F1F5FB;--dim:#B3C0D2;--line:rgba(160,186,220,.18);--lamp:#FFD98C;--out:cubic-bezier(.23,1,.32,1)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{max-width:100%;overflow-x:hidden}@supports (overflow:clip){html,body{overflow-x:clip}}
+html{-webkit-text-size-adjust:100%;background:var(--night)}
+body{font-family:'Archivo',system-ui,sans-serif;color:var(--text);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}ul,ol{list-style:none}button,input,select,textarea{font:inherit;color:inherit}
+::selection{background:var(--lamp);color:#1B1200}:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-weight:800;line-height:.95;letter-spacing:-.022em;word-spacing:.09em;text-transform:uppercase;text-wrap:balance}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:9px;border:0;background:#fff;color:var(--dink);font-weight:700;font-stretch:108%;font-size:17px;cursor:pointer;touch-action:manipulation;white-space:nowrap;transition:transform .16s var(--out),background-color .16s}
+.btn:active{transform:scale(.97)}.btn:disabled{opacity:.6;cursor:default;transform:none}.btn-ink{background:var(--dink);color:#fff}.btn-gh{background:none;border:1px solid rgba(255,255,255,.5);color:#fff}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:#FFE9BE}.btn-ink:hover{background:#1C2A42}.btn-gh:hover{background:rgba(255,255,255,.12)}}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:800;font-stretch:115%;font-size:19px;letter-spacing:-.02em}.brand img{width:27px;height:27px}
+.tel{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:16px}
 
-  :root{
-    --bg-deep:#0a0a14;
-    --bg-card:#0d0d1a;
-    --border-glow:rgba(124,58,237,0.25);
-    --purple:#7c3aed;
-    --purple-glow:rgba(124,58,237,0.6);
-    --magenta:#e040a0;
-    --magenta-glow:rgba(224,64,160,0.5);
-    --orange:#f97316;
-    --orange-glow:rgba(249,115,22,0.5);
-    --cyan:#06b6d4;
-    --cyan-glow:rgba(6,182,212,0.5);
-    --text-primary:#f0f0f5;
-    --text-secondary:#9ca3af;
-    --text-muted:#6b7280;
-  }
-
-  body{
-    background:var(--bg-deep);
-    font-family:'Exo 2',sans-serif;
-    color:var(--text-primary);
-    -webkit-font-smoothing:antialiased;
-  }
-
-  /* ── PAGE WRAP ── */
-  .sa-page-wrap{
-    position:relative;
-    min-height:100vh;
-    overflow:hidden;
-  }
-  .sa-page-wrap::before{
-    content:'';
-    position:fixed;inset:0;
-    background:
-      radial-gradient(ellipse 60% 40% at 50% 0%,rgba(124,58,237,0.08),transparent),
-      radial-gradient(ellipse 40% 50% at 80% 80%,rgba(249,115,22,0.05),transparent);
-    pointer-events:none;z-index:0;
-  }
-  .sa-page-wrap::after{
-    content:'';
-    position:fixed;inset:0;
-    background-image:
-      linear-gradient(rgba(124,58,237,0.03) 1px,transparent 1px),
-      linear-gradient(90deg,rgba(124,58,237,0.03) 1px,transparent 1px);
-    background-size:60px 60px;
-    pointer-events:none;z-index:0;
-  }
-
-  /* ── TOP BAR ── */
-  .sa-topbar{
-    position:sticky;top:0;z-index:100;
-    background:var(--bg-card);
-    padding:14px 24px;
-    display:flex;align-items:center;justify-content:space-between;
-    box-shadow:0 2px 20px rgba(124,58,237,0.1);
-    border-bottom:1px solid var(--border-glow);
-  }
-  .sa-topbar h3{
-    font-family:'Orbitron',sans-serif;
-    font-size:13px;font-weight:700;
-    display:flex;align-items:center;gap:8px;
-    letter-spacing:1px;text-transform:uppercase;
-  }
-  .btn-print{
-    padding:7px 16px;border-radius:8px;
-    font-family:'Orbitron',sans-serif;
-    font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
-    cursor:pointer;border:none;
-    background:linear-gradient(135deg,var(--purple),var(--magenta));
-    color:#fff;box-shadow:0 4px 20px rgba(124,58,237,0.3);
-    transition:all .3s;
-  }
-  .btn-print:hover{box-shadow:0 4px 30px rgba(124,58,237,0.5);transform:translateY(-1px);}
-
-  /* ── PRICING SECTION ── */
-  .pricing-section{
-    position:relative;
-    padding:80px 24px 120px;
-    overflow:hidden;
-    z-index:1;
-  }
-  .pricing-inner{
-    position:relative;z-index:1;
-    max-width:1120px;margin:0 auto;
-  }
-
-  /* ── HEADER ── */
-  .pricing-header{text-align:center;margin-bottom:64px;}
-  .pricing-label{
-    font-family:'Orbitron',sans-serif;
-    font-size:11px;letter-spacing:4px;text-transform:uppercase;
-    color:var(--orange);margin-bottom:16px;display:block;
-    text-shadow:0 0 20px var(--orange-glow);
-  }
-  .pricing-title{
-    font-family:'Orbitron',sans-serif;
-    font-size:clamp(26px,4vw,44px);font-weight:800;
-    line-height:1.15;margin-bottom:20px;
-    background:linear-gradient(135deg,var(--text-primary) 0%,var(--purple) 50%,var(--magenta) 100%);
-    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-  }
-  .pricing-subtitle{
-    font-size:16px;color:var(--text-secondary);
-    max-width:560px;margin:0 auto;line-height:1.7;
-  }
-
-  /* ── GRID ── */
-  .pricing-grid{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:22px;
-    align-items:stretch;
-  }
-  @media(max-width:820px){.pricing-grid{grid-template-columns:1fr;max-width:440px;margin:0 auto}}
-
-  /* ── CARD ── */
-  .price-card{
-    position:relative;
-    background:var(--bg-card);
-    border:1px solid rgba(255,255,255,0.04);
-    border-radius:16px;
-    padding:32px 24px 28px;
-    display:flex;flex-direction:column;
-    cursor:pointer;
-    transition:border-color .4s,transform .3s,box-shadow .4s;
-  }
-  .price-card:hover{
-    border-color:var(--border-glow);
-    transform:translateY(-4px);
-    box-shadow:0 8px 40px rgba(124,58,237,0.08);
-  }
-
-  /* Selected — border outline only */
-  .price-card.active{
-    border-color:var(--purple);
-    box-shadow:0 0 0 1px var(--purple),0 0 24px rgba(124,58,237,0.25);
-  }
-  .price-card.active .selected-tag{display:block;}
-
-  /* Selected tag */
-  .selected-tag{
-    display:none;
-    position:absolute;top:-13px;left:50%;transform:translateX(-50%);
-    font-family:'Orbitron',sans-serif;
-    font-size:10px;letter-spacing:3px;text-transform:uppercase;
-    color:#fff;font-weight:700;
-    background:linear-gradient(135deg,var(--purple),var(--magenta));
-    padding:5px 20px;border-radius:20px;white-space:nowrap;
-    box-shadow:0 0 20px var(--purple-glow);
-  }
-
-  /* Popular card — pill only, no border */
-  .price-card.popular{
-    border-color:rgba(255,255,255,0.04);
-  }
-  .popular-tag{
-    position:absolute;top:-13px;left:50%;transform:translateX(-50%);
-    font-family:'Orbitron',sans-serif;
-    font-size:10px;letter-spacing:3px;text-transform:uppercase;
-    color:#fff;font-weight:700;
-    background:linear-gradient(135deg,var(--purple),var(--magenta));
-    padding:5px 20px;border-radius:20px;white-space:nowrap;
-    box-shadow:0 0 20px var(--purple-glow);
-  }
-
-  .card-tier{
-    font-family:'Orbitron',sans-serif;
-    font-size:11px;letter-spacing:3px;text-transform:uppercase;
-    color:var(--text-muted);margin-bottom:8px;
-  }
-  .card-name{
-    font-family:'Orbitron',sans-serif;
-    font-size:19px;font-weight:700;
-    color:var(--text-primary);margin-bottom:4px;
-  }
-  .card-desc{
-    font-size:13px;color:var(--text-muted);
-    line-height:1.6;margin-bottom:20px;
-    min-height:38px;
-  }
-
-  /* Price */
-  .price-row{display:flex;align-items:baseline;gap:4px;margin-bottom:4px;}
-  .price-dollar{
-    font-family:'Orbitron',sans-serif;
-    font-size:14px;font-weight:700;color:var(--text-primary);
-    align-self:flex-start;margin-top:6px;
-  }
-  .price-amount{
-    font-family:'Orbitron',sans-serif;
-    font-size:40px;font-weight:800;
-    color:var(--text-primary);line-height:1;
-  }
-  .price-period{font-size:14px;color:var(--text-muted);font-weight:400;}
-  .price-note{font-size:12px;color:var(--text-muted);margin-bottom:20px;margin-top:2px;}
-
-  /* Divider */
-  .card-divider{
-    height:1px;
-    background:linear-gradient(90deg,transparent,rgba(124,58,237,0.2),transparent);
-    margin-bottom:20px;
-  }
-
-  /* Features */
-  .features-label{
-    font-size:11px;letter-spacing:2px;text-transform:uppercase;
-    color:var(--text-muted);margin-bottom:12px;font-weight:600;
-  }
-  .feature-list{list-style:none;margin-bottom:auto;padding-bottom:24px;}
-  .feature-list li{
-    font-size:12px;color:var(--text-secondary);
-    padding:5px 0;display:flex;align-items:flex-start;gap:8px;
-    line-height:1.5;
-  }
-  .feature-dot{
-    width:6px;height:6px;border-radius:50%;
-    flex-shrink:0;margin-top:5px;
-  }
-  .dot-purple {background:var(--purple); box-shadow:0 0 6px var(--purple-glow);}
-  .dot-magenta{background:var(--magenta);box-shadow:0 0 6px var(--magenta-glow);}
-  .dot-orange {background:var(--orange); box-shadow:0 0 6px var(--orange-glow);}
-  .dot-cyan   {background:var(--cyan);   box-shadow:0 0 6px var(--cyan-glow);}
-
-  /* Feature text + hover tooltip */
-  .feature-list li{position:relative;cursor:help;}
-  .feature-text{
-    border-bottom:1px dotted rgba(156,163,175,0.4);
-    transition:color .2s,border-color .2s;
-  }
-  .feature-list li:hover .feature-text{
-    color:var(--text-primary);
-    border-color:var(--purple);
-  }
-  .feature-tip{
-    position:absolute;left:0;top:calc(100% + 6px);
-    width:100%;z-index:20;
-    background:#12121f;
-    border:1px solid var(--border-glow);
-    border-radius:10px;
-    padding:11px 13px;
-    font-size:11.5px;line-height:1.55;font-weight:400;
-    color:var(--text-secondary);
-    box-shadow:0 12px 34px rgba(0,0,0,0.55),0 0 0 1px rgba(124,58,237,0.08);
-    opacity:0;visibility:hidden;transform:translateY(-4px);
-    transition:opacity .2s,transform .2s,visibility .2s;
-    pointer-events:none;
-    text-transform:none;letter-spacing:normal;
-  }
-  .feature-list li:hover .feature-tip{
-    opacity:1;visibility:visible;transform:translateY(0);
-  }
-
-  /* CTA */
-  .card-cta{
-    display:block;width:100%;text-align:center;
-    font-family:'Orbitron',sans-serif;
-    font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:700;
-    padding:13px 0;border-radius:10px;
-    text-decoration:none;transition:all .3s;cursor:pointer;border:none;
-  }
-  .cta-outline{
-    background:transparent;
-    border:1px solid rgba(124,58,237,0.35);
-    color:var(--purple);
-  }
-  .cta-outline:hover{
-    border-color:var(--purple);
-    background:rgba(124,58,237,0.06);
-    box-shadow:0 0 20px rgba(124,58,237,0.15);
-  }
-  .cta-solid{
-    background:linear-gradient(135deg,var(--purple),var(--magenta));
-    color:#fff;box-shadow:0 4px 20px rgba(124,58,237,0.3);
-  }
-  .cta-solid:hover{
-    box-shadow:0 4px 30px rgba(124,58,237,0.5);
-    transform:translateY(-1px);
-  }
-  .cta-cyan{
-    background:transparent;
-    border:1px solid rgba(6,182,212,0.35);
-    color:var(--cyan);
-  }
-  .cta-cyan:hover{
-    border-color:var(--cyan);
-    background:rgba(6,182,212,0.06);
-    box-shadow:0 0 20px rgba(6,182,212,0.15);
-  }
-
-  /* ── TABS (Website Plans / 24/7 Text & Booking Assistant) ── */
-  .plan-tabs{display:flex;justify-content:center;gap:6px;margin:0 auto 46px;padding:5px;width:max-content;max-width:100%;
-    background:var(--bg-card);border:1px solid var(--border-glow);border-radius:14px;}
-  .plan-tab{font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
-    padding:11px 20px;border-radius:10px;border:0;background:transparent;color:var(--text-muted);cursor:pointer;transition:all .25s;white-space:nowrap;}
-  .plan-tab:hover{color:var(--text-primary);}
-  .plan-tab.on{background:linear-gradient(135deg,var(--purple),var(--magenta));color:#fff;box-shadow:0 4px 20px rgba(124,58,237,0.3);}
-  .plan-tab:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;}
-  @media(max-width:480px){.plan-tab{padding:10px 12px;font-size:10px;letter-spacing:1px}}
-  .tab-panel[hidden]{display:none;}
-  .pricing-grid.two{grid-template-columns:repeat(2,1fr);max-width:780px;margin:0 auto;}
-  @media(max-width:820px){.pricing-grid.two{grid-template-columns:1fr;max-width:440px}}
-  .plan-footnote{text-align:center;font-size:13px;color:var(--text-muted);line-height:1.7;max-width:620px;margin:34px auto 0;}
-  .plan-footnote b{color:var(--text-secondary);font-weight:600;}
-
-  /* ── PRINT ── */
-  @media print{
-    .sa-topbar{display:none !important;}
-    body{background:#fff;color:#1f2937;}
-    .sa-page-wrap::before,.sa-page-wrap::after{display:none;}
-  }
+.wrap{max-width:1320px;margin:0 auto;padding:0 5vw}[hidden]{display:none!important}
+.sa-topbar{position:sticky;top:0;z-index:30;background:var(--ink)}.sa-topbar .wrap{display:flex;align-items:center;gap:22px;min-height:70px}.sa-topbar .tel{margin-left:auto;color:var(--dim)}
+.sa-topbar h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.btn-print{min-height:46px;padding:0 18px;border-radius:9px;border:1px solid rgba(255,255,255,.4);background:none;font-weight:700;font-size:16px;cursor:pointer;transition:transform .16s var(--out)}.btn-print:active{transform:scale(.97)}
+.pricing-header{padding-top:clamp(28px,5vh,56px)!important;padding-bottom:clamp(34px,6vh,60px)!important}
+.pricing-title{font-size:clamp(46px,7.3vw,116px)}.pricing-subtitle{margin-top:20px;font-size:clamp(18px,1.6vw,22px);line-height:1.5;max-width:36em}
+.plan-tabs{display:inline-flex;margin-top:clamp(26px,5vh,48px);background:var(--dink);border-radius:12px;padding:5px;box-shadow:inset 0 0 0 1px var(--line);max-width:100%}
+.plan-tab{border:0;background:none;color:var(--dim);min-height:50px;padding:6px 22px;border-radius:8px;font-weight:700;font-size:17px;line-height:1.15;cursor:pointer;transition:background-color .16s,color .16s}.plan-tab.on{background:#fff;color:var(--dink)}
+/* plans stand side by side on slanted color panels, like the sites on brechtland.com */
+.pricing-grid{--g:max(5vw,calc((100vw - 1320px)/2 + 5vw));display:grid;grid-template-columns:minmax(0,1fr) calc((100vw - 2*var(--g))/3) minmax(0,1fr);overflow:hidden;overflow:clip}.pricing-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.price-card{--a:#0B5E70;--b:#0A2036;position:relative;isolation:isolate;display:flex;flex-direction:column;padding:clamp(40px,7vh,72px) min(3vw,46px) clamp(40px,6vh,64px)}
+.price-card::before{content:'';position:absolute;z-index:-1;inset:0 -1px;background:linear-gradient(200deg,var(--a),var(--b));transform:skewX(3deg)}
+.price-card:first-child{padding-left:max(5vw,calc((100vw - 1320px)/2 + 5vw))}.price-card:first-child::before{left:-20vw}.price-card:last-child{padding-right:max(5vw,calc((100vw - 1320px)/2 + 5vw))}.price-card:last-child::before{right:-20vw}
+.price-card:nth-child(2){--a:#1546B8;--b:#0A2566}.price-card.popular{--a:#C4122E;--b:#5A1FD1}.two .price-card:first-child{--a:#1546B8;--b:#0B5566}.two .price-card.popular{--a:#5A1FD1;--b:#B5126B}
+.card-tier{display:none}.card-name{font-weight:800;font-size:clamp(28px,2.7vw,44px);line-height:1;letter-spacing:-.022em;text-transform:uppercase;text-wrap:balance}
+.popular-tag{position:absolute;top:clamp(12px,3vh,32px);font-weight:700;font-size:17px;color:var(--lamp)}
+.price-row{display:flex;align-items:flex-start;margin-top:26px;font-weight:800;letter-spacing:-.045em;line-height:.86}.price-amount{font-size:clamp(62px,7vw,104px)}.price-dollar{font-size:clamp(30px,3vw,46px);line-height:1}.price-period{align-self:flex-end;font-size:clamp(20px,1.6vw,26px);letter-spacing:0;line-height:1.3;margin-left:6px}
+.price-row{order:2}.card-name{order:1}.price-note{order:3;margin-top:18px;font-weight:700;font-size:18px;line-height:1.4}.card-desc{order:4;margin-top:10px;font-size:18px;line-height:1.45}.card-cta{order:5}.card-divider{display:none}.features-label{order:6;margin-top:34px;font-weight:700;font-size:18px}.feature-list{order:7}
+.card-cta{display:flex;align-items:center;justify-content:center;min-height:58px;margin-top:24px;border-radius:9px;background:#fff;color:var(--dink);font-weight:700;font-stretch:108%;font-size:18px;touch-action:manipulation;transition:transform .16s var(--out),background-color .16s}.card-cta:active{transform:scale(.97)}
+.feature-list{margin-top:8px}.feature-list li{border-top:1px solid rgba(255,255,255,.3)}.feature-dot{display:none}
+.feature-text{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;min-height:52px;padding:9px 0;border:0;background:none;text-align:left;font-weight:600;font-size:18px;line-height:1.3;cursor:pointer}
+.feature-text::after{content:'';flex:none;width:16px;height:16px;background:linear-gradient(#fff,#fff) center/16px 2px no-repeat,linear-gradient(#fff,#fff) center/2px 16px no-repeat;transition:transform .2s var(--out)}.open .feature-text::after{transform:rotate(45deg)}
+.feature-tip{display:none;padding:0 34px 16px 0;font-size:17px;line-height:1.5}.open .feature-tip{display:block}
+.price-card :focus-visible{outline-color:#fff}
+.plan-footnote{max-width:1320px;margin:0 auto;padding:clamp(34px,6vh,60px) 5vw clamp(60px,10vh,110px);font-size:19px;line-height:1.5}.plan-footnote b{color:var(--lamp)}
+@media (hover:hover) and (pointer:fine){.card-cta:hover{background:#FFE9BE}.btn-print:hover{background:rgba(255,255,255,.12)}.plan-tab:not(.on):hover{color:#fff}}
+@media (max-width:899px){.pricing-grid,.pricing-grid.two{grid-template-columns:minmax(0,1fr)}.price-card,.price-card:first-child,.price-card:last-child{padding:clamp(56px,8vh,80px) 5vw clamp(50px,7vh,70px)}.price-card::before,.price-card:first-child::before,.price-card:last-child::before{inset:0 -2vw -1px;transform:skewY(-3deg)}.pricing-grid{padding:14px 0;margin:0}.price-amount{font-size:clamp(88px,26vw,150px)}.price-dollar{font-size:clamp(38px,10vw,60px)}.card-name{font-size:clamp(30px,8.4vw,48px)}.popular-tag{top:26px}}
+@media (max-width:767px){.wrap{padding:0 20px}.price-card,.price-card:first-child,.price-card:last-child{padding-left:20px;padding-right:20px}.pricing-title{font-size:clamp(44px,12.6vw,76px)}.brand{font-size:18px}.sa-topbar .wrap{min-height:62px;gap:12px}.sa-topbar .tel{display:none}.btn-print{margin-left:auto;font-size:16px;padding:0 14px}.plan-tabs{display:flex}.plan-tab{flex:1;padding:6px 10px;font-size:16px}.plan-footnote{padding-left:20px;padding-right:20px;font-size:18px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{@page{margin:12mm}*{color:#0A1220!important}html,body{background:#fff}.plan-tabs,.card-cta,.tel,.btn-print,.feature-text::after{display:none!important}.sa-topbar{position:static;background:none}.brand img{filter:invert(1)}.price-card::before{display:none}.price-card,.price-card:first-child,.price-card:last-child{padding:12px 14px;border:1px solid #9AA7B8}.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr)}.pricing-grid.two{grid-template-columns:repeat(2,1fr)}.pricing-header{padding:10px 0 16px}.pricing-title{font-size:34px}.pricing-subtitle,.card-desc,.price-note,.plan-footnote{font-size:12px}.card-name{font-size:18px}.price-amount{font-size:44px}.price-dollar{font-size:22px}.popular-tag{position:static;font-size:12px}.features-label{margin-top:10px;font-size:12px}.feature-text{min-height:0;padding:4px 0 0;font-size:12px}.feature-tip{display:block;font-size:10.5px;padding:2px 0 5px}.plan-footnote{padding:14px 0}.wrap{padding:0}}
+.brand .nm-t{white-space:pre}.brand .nm-t::after{content:'_';display:inline-block;margin-left:1px;opacity:0}.brand.typing .nm-t::after{opacity:1}.brand.rest .nm-t::after{animation:cur .8s steps(1) infinite}@keyframes cur{0%{opacity:1}50%{opacity:0}}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.brand{padding-right:16px}.brand img{transform-origin:0 50%;transition:transform .26s cubic-bezier(.23,1,.32,1)}.brand.shut img{transform:scale(1.42)}}
 </style>
 </head>
 <body>
@@ -326,25 +64,40 @@
 <div class="sa-page-wrap">
 
   <!-- Top Bar -->
-  <div class="sa-topbar">
-    <h3>📋 Brechtland — Website Plans</h3>
-    <button class="btn-print" onclick="window.print()">🖨️ Print / Save PDF</button>
-  </div>
+  <div class="sa-topbar"><div class="wrap">
+    <a class="brand" href="https://brechtland.com/"><img src="data:image/png;base64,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" width="27" height="27" alt="">Brechtland</a>
+    <h3>Brechtland — Website Plans</h3>
+    <a class="tel" href="tel:+19895011397">(989) 501-1397</a>
+    <button class="btn-print" onclick="window.print()">Print or save PDF</button>
+  </div></div>
+<script>
+/* The logo types its own name. Hover: the mark shrinks and the name types out; leave: it backspaces. Phones: types once, then stays. */
+(function(){
+  var b=document.querySelector('header .brand,.sa-topbar .brand');if(!b||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var N='Brechtland',s=document.createElement('span'),n=0,to=0,t=0,hold=0,mouse=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  b.setAttribute('aria-label',N);s.className='nm-t';s.setAttribute('aria-hidden','true');[].slice.call(b.childNodes).forEach(function(c){if(c.nodeType===3)c.remove();});b.append(s);
+  function cls(c,on){b.classList.toggle(c,on);}
+  function step(){t=0;if(n!==to){n+=n<to?1:-1;s.textContent=N.slice(0,n);}if(n!==to)t=setTimeout(step,to>n?38:20);else{cls('typing',false);cls('rest',n>0);if(!n)cls('shut',mouse);else if(!mouse)setTimeout(function(){cls('rest',false);},1600);}}
+  function go(v){to=v;if(v)cls('shut',false);cls('rest',false);cls('typing',n!==to);if(!t)t=setTimeout(step,v&&!n?90:0);}
+  cls('shut',mouse);hold=setTimeout(function(){go(N.length);if(mouse)hold=setTimeout(function(){go(0);},2300);},600);
+  if(!mouse)return;function open(){clearTimeout(hold);go(N.length);}function shut(){clearTimeout(hold);hold=setTimeout(function(){go(0);},140);}
+  b.addEventListener('mouseenter',open);b.addEventListener('mouseleave',shut);b.addEventListener('focus',open);b.addEventListener('blur',shut);
+})();
+</script>
 
   <!-- Pricing Section -->
   <section class="pricing-section">
     <div class="pricing-inner">
 
       <!-- Tabs -->
-      <div class="plan-tabs" role="tablist" aria-label="Brechtland plans">
+      <div class="wrap"><div class="plan-tabs" role="tablist" aria-label="Brechtland plans">
         <button class="plan-tab on" role="tab" id="tabBtnWebsite" aria-selected="true" aria-controls="tabWebsite" onclick="showTab('website')">Website Plans</button>
         <button class="plan-tab" role="tab" id="tabBtnAutomation" aria-selected="false" aria-controls="tabAutomation" onclick="showTab('automation')">24/7 Text &amp; Booking Assistant</button>
-      </div>
+      </div></div>
 
       <div class="tab-panel" id="tabWebsite" role="tabpanel" aria-labelledby="tabBtnWebsite">
       <!-- Header -->
-      <div class="pricing-header">
-        <span class="pricing-label">Website Service Plans</span>
+      <div class="pricing-header wrap">
         <h2 class="pricing-title">Your Website. Your Terms.</h2>
         <p class="pricing-subtitle">A professionally built, fully managed website — designed, hosted, and maintained for you every month. Pick the commitment that works for your business.</p>
       </div>
@@ -353,8 +106,7 @@
       <div class="pricing-grid">
 
         <!-- OWN IT — ONE-TIME -->
-        <div class="price-card" onclick="selectCard(this)">
-          <div class="selected-tag">Selected</div>
+        <div class="price-card">
           <div class="card-tier">Ownership</div>
           <div class="card-name">Own It</div>
           <div class="card-desc">One payment and it's yours — code, design, everything. Then just $49.99/mo to keep it live.</div>
@@ -367,33 +119,27 @@
           <div class="features-label">What's Included</div>
           <ul class="feature-list">
             <li>
-              <span class="feature-dot dot-cyan"></span>
-              <span class="feature-text">Full custom website build</span>
+              <button type="button" class="feature-text" aria-expanded="false">Full custom website build</button>
               <span class="feature-tip">A completely custom, mobile-first website designed and built from scratch around your business — copy, photos, and full launch included. No template.</span>
             </li>
             <li>
-              <span class="feature-dot dot-cyan"></span>
-              <span class="feature-text">You own all code &amp; assets</span>
+              <button type="button" class="feature-text" aria-expanded="false">You own all code &amp; assets</button>
               <span class="feature-tip">The entire site — code, design, images, and content — is yours outright. No lock-in, no ransom. Take it anywhere, anytime.</span>
             </li>
             <li>
-              <span class="feature-dot dot-cyan"></span>
-              <span class="feature-text">Hosting &amp; domain setup</span>
+              <button type="button" class="feature-text" aria-expanded="false">Hosting &amp; domain setup</button>
               <span class="feature-tip">We set up your hosting, domain, and security certificate (SSL) so your site launches fast and secure from day one — no tech headaches on your end.</span>
             </li>
             <li>
-              <span class="feature-dot dot-cyan"></span>
-              <span class="feature-text">Lead capture &amp; CRM integration</span>
+              <button type="button" class="feature-text" aria-expanded="false">Lead capture &amp; CRM integration</button>
               <span class="feature-tip">Every form fill, call, and quote request lands on your phone and inbox instantly and flows into your CRM — so no lead ever slips through the cracks.</span>
             </li>
             <li>
-              <span class="feature-dot dot-cyan"></span>
-              <span class="feature-text">SEO optimization at launch</span>
+              <button type="button" class="feature-text" aria-expanded="false">SEO optimization at launch</button>
               <span class="feature-tip">Your site goes live already optimized for Google — clean structure, the right keywords, and your Google Business Profile set up so customers can find you from "[service] near me" searches right away.</span>
             </li>
             <li>
-              <span class="feature-dot dot-cyan"></span>
-              <span class="feature-text">30-day post-launch support</span>
+              <button type="button" class="feature-text" aria-expanded="false">30-day post-launch support</button>
               <span class="feature-tip">A full 30 days of hands-on support after launch to fine-tune, fix, and answer every question while you get up and running.</span>
             </li>
           </ul>
@@ -401,7 +147,7 @@
         </div>
 
         <!-- 24-MONTH -->
-        <div class="price-card" onclick="selectCard(this)">
+        <div class="price-card">
           <div class="card-tier">24 Months</div>
           <div class="card-name">24-Month</div>
           <div class="card-desc">Lowest monthly rate. Spread it over two years — then drops to just $49.99/mo after payment 24.</div>
@@ -415,33 +161,27 @@
           <div class="features-label">What's Included</div>
           <ul class="feature-list">
             <li>
-              <span class="feature-dot dot-magenta"></span>
-              <span class="feature-text">Professional website design &amp; setup</span>
+              <button type="button" class="feature-text" aria-expanded="false">Professional website design &amp; setup</button>
               <span class="feature-tip">A custom, mobile-first site built to turn visitors into booked jobs — not a template. We handle the layout, copy, photos, and full launch for you.</span>
             </li>
             <li>
-              <span class="feature-dot dot-magenta"></span>
-              <span class="feature-text">Hosting &amp; domain management</span>
+              <button type="button" class="feature-text" aria-expanded="false">Hosting &amp; domain management</button>
               <span class="feature-tip">We keep your site fast, secure, and online 24/7 — your domain, security certificate (SSL), and server all managed for you. No control panels, no surprise renewal bills.</span>
             </li>
             <li>
-              <span class="feature-dot dot-magenta"></span>
-              <span class="feature-text">Monthly site updates</span>
+              <button type="button" class="feature-text" aria-expanded="false">Monthly site updates</button>
               <span class="feature-tip">Free changes for 14 days before launch. After that, you get 2 small changes a month and 1 big change per quarter. Anything more is quoted first, so there are never surprise charges.</span>
             </li>
             <li>
-              <span class="feature-dot dot-magenta"></span>
-              <span class="feature-text">Lead capture &amp; CRM integration</span>
+              <button type="button" class="feature-text" aria-expanded="false">Lead capture &amp; CRM integration</button>
               <span class="feature-tip">Every form fill, call, and quote request lands on your phone and inbox instantly and flows into your CRM — so no lead ever slips through the cracks.</span>
             </li>
             <li>
-              <span class="feature-dot dot-magenta"></span>
-              <span class="feature-text">Basic SEO + Google Business setup</span>
+              <button type="button" class="feature-text" aria-expanded="false">Basic SEO + Google Business setup</button>
               <span class="feature-tip">SEO is how customers find you when they Google "[your service] near me." We optimize your site and set up your Google Business Profile so you show up on the map — this is what makes a website pull in jobs instead of just sitting there.</span>
             </li>
             <li>
-              <span class="feature-dot dot-magenta"></span>
-              <span class="feature-text">Priority support — call or text anytime</span>
+              <button type="button" class="feature-text" aria-expanded="false">Priority support — call or text anytime</button>
               <span class="feature-tip">A direct line to us — no tickets, no call center, no waiting days. Call or text and get a real answer, fast.</span>
             </li>
           </ul>
@@ -449,9 +189,8 @@
         </div>
 
         <!-- 12-MONTH -->
-        <div class="price-card popular" onclick="selectCard(this)">
+        <div class="price-card popular">
           <div class="popular-tag">Most Popular</div>
-          <div class="selected-tag">Selected</div>
           <div class="card-tier">12 Months</div>
           <div class="card-name">12-Month</div>
           <div class="card-desc">Pay it off in one year — then drops to just $49.99/mo after payment 12.</div>
@@ -465,33 +204,27 @@
           <div class="features-label">What's Included</div>
           <ul class="feature-list">
             <li>
-              <span class="feature-dot dot-orange"></span>
-              <span class="feature-text">Professional website design &amp; setup</span>
+              <button type="button" class="feature-text" aria-expanded="false">Professional website design &amp; setup</button>
               <span class="feature-tip">A custom, mobile-first site built to turn visitors into booked jobs — not a template. We handle the layout, copy, photos, and full launch for you.</span>
             </li>
             <li>
-              <span class="feature-dot dot-orange"></span>
-              <span class="feature-text">Hosting &amp; domain management</span>
+              <button type="button" class="feature-text" aria-expanded="false">Hosting &amp; domain management</button>
               <span class="feature-tip">We keep your site fast, secure, and online 24/7 — your domain, security certificate (SSL), and server all managed for you. No control panels, no surprise renewal bills.</span>
             </li>
             <li>
-              <span class="feature-dot dot-orange"></span>
-              <span class="feature-text">Monthly site updates</span>
+              <button type="button" class="feature-text" aria-expanded="false">Monthly site updates</button>
               <span class="feature-tip">Free changes for 14 days before launch. After that, you get 2 small changes a month and 1 big change per quarter. Anything more is quoted first, so there are never surprise charges.</span>
             </li>
             <li>
-              <span class="feature-dot dot-orange"></span>
-              <span class="feature-text">Lead capture &amp; CRM integration</span>
+              <button type="button" class="feature-text" aria-expanded="false">Lead capture &amp; CRM integration</button>
               <span class="feature-tip">Every form fill, call, and quote request lands on your phone and inbox instantly and flows into your CRM — so no lead ever slips through the cracks.</span>
             </li>
             <li>
-              <span class="feature-dot dot-orange"></span>
-              <span class="feature-text">Basic SEO + Google Business setup</span>
+              <button type="button" class="feature-text" aria-expanded="false">Basic SEO + Google Business setup</button>
               <span class="feature-tip">SEO is how customers find you when they Google "[your service] near me." We optimize your site and set up your Google Business Profile so you show up on the map — this is what makes a website pull in jobs instead of just sitting there.</span>
             </li>
             <li>
-              <span class="feature-dot dot-orange"></span>
-              <span class="feature-text">Priority support — call or text anytime</span>
+              <button type="button" class="feature-text" aria-expanded="false">Priority support — call or text anytime</button>
               <span class="feature-tip">A direct line to us — no tickets, no call center, no waiting days. Call or text and get a real answer, fast.</span>
             </li>
           </ul>
@@ -504,8 +237,7 @@
 
       <!-- ═══ 24/7 TEXT & BOOKING ASSISTANT ═══ -->
       <div class="tab-panel" id="tabAutomation" role="tabpanel" aria-labelledby="tabBtnAutomation" hidden>
-        <div class="pricing-header">
-          <span class="pricing-label">24/7 Text &amp; Booking Assistant</span>
+        <div class="pricing-header wrap">
           <h2 class="pricing-title">Every Lead Answered. Every Job Booked.</h2>
           <p class="pricing-subtitle">Your own AI booking assistant, built around your shop. It texts back every missed call, replies to every lead in under a minute, books the job, and keeps customers coming back while you work.</p>
         </div>
@@ -513,8 +245,7 @@
         <div class="pricing-grid two">
 
           <!-- 24/7 TEXT & BOOKING ASSISTANT -->
-          <div class="price-card" onclick="selectCard(this)">
-            <div class="selected-tag">Selected</div>
+          <div class="price-card">
             <div class="card-tier">Done For You</div>
             <div class="card-name">24/7 Text &amp; Booking Assistant</div>
             <div class="card-desc">Texts back your missed calls, follows up with leads and past customers in your shop's voice, and books the jobs for you.</div>
@@ -528,43 +259,35 @@
             <div class="features-label">What's Included</div>
             <ul class="feature-list">
               <li>
-                <span class="feature-dot dot-cyan"></span>
-                <span class="feature-text">Texts back every missed call in seconds</span>
+                <button type="button" class="feature-text" aria-expanded="false">Texts back every missed call in seconds</button>
                 <span class="feature-tip">Miss a call while you're on a job? The caller gets a text back in seconds, so they book with you instead of calling the next shop.</span>
               </li>
               <li>
-                <span class="feature-dot dot-cyan"></span>
-                <span class="feature-text">Replies to every lead in under a minute</span>
+                <button type="button" class="feature-text" aria-expanded="false">Replies to every lead in under a minute</button>
                 <span class="feature-tip">New leads get a text and email back right away, day or night, so the job doesn't go to whoever answered first.</span>
               </li>
               <li>
-                <span class="feature-dot dot-cyan"></span>
-                <span class="feature-text">Answers questions and quotes your prices</span>
+                <button type="button" class="feature-text" aria-expanded="false">Answers questions and quotes your prices</button>
                 <span class="feature-tip">Trained on your services, prices, policies and FAQs, and it talks like your shop. Anything it isn't sure about goes to you.</span>
               </li>
               <li>
-                <span class="feature-dot dot-cyan"></span>
-                <span class="feature-text">Books jobs on your calendar</span>
+                <button type="button" class="feature-text" aria-expanded="false">Books jobs on your calendar</button>
                 <span class="feature-tip">Offers real open times and locks in the booking with the details you need: vehicle, address, condition and photos.</span>
               </li>
               <li>
-                <span class="feature-dot dot-cyan"></span>
-                <span class="feature-text">Reminders and no show follow ups</span>
+                <button type="button" class="feature-text" aria-expanded="false">Reminders and no show follow ups</button>
                 <span class="feature-tip">Reminds customers before the job and follows up with no shows to reschedule, instead of letting them disappear.</span>
               </li>
               <li>
-                <span class="feature-dot dot-cyan"></span>
-                <span class="feature-text">Review requests after every job</span>
+                <button type="button" class="feature-text" aria-expanded="false">Review requests after every job</button>
                 <span class="feature-tip">Asks happy customers for a Google review at the right moment, so your rating keeps climbing.</span>
               </li>
               <li>
-                <span class="feature-dot dot-cyan"></span>
-                <span class="feature-text">Brings past customers back</span>
+                <button type="button" class="feature-text" aria-expanded="false">Brings past customers back</button>
                 <span class="feature-tip">Rebook reminders for your regulars and win back offers for customers you haven't seen in months.</span>
               </li>
               <li>
-                <span class="feature-dot dot-cyan"></span>
-                <span class="feature-text">You step in when it counts</span>
+                <button type="button" class="feature-text" aria-expanded="false">You step in when it counts</button>
                 <span class="feature-tip">Upset customer, big job or custom quote: it alerts you right away and hands you the conversation.</span>
               </li>
             </ul>
@@ -572,7 +295,7 @@
           </div>
 
           <!-- WEBSITE CLIENT RATE -->
-          <div class="price-card popular" onclick="selectCard(this)">
+          <div class="price-card popular">
             <div class="popular-tag">Best Value</div>
             <div class="card-tier">Brechtland Website Clients</div>
             <div class="card-name">Client Rate</div>
@@ -587,23 +310,19 @@
             <div class="features-label">What's Included</div>
             <ul class="feature-list">
               <li>
-                <span class="feature-dot dot-magenta"></span>
-                <span class="feature-text">Everything in the 24/7 Assistant</span>
+                <button type="button" class="feature-text" aria-expanded="false">Everything in the 24/7 Assistant</button>
                 <span class="feature-tip">Missed call text back, instant replies, quotes, booking, reminders, no show follow ups, review requests and win backs. All of it.</span>
               </li>
               <li>
-                <span class="feature-dot dot-magenta"></span>
-                <span class="feature-text">$497 setup fee waived</span>
+                <button type="button" class="feature-text" aria-expanded="false">$497 setup fee waived</button>
                 <span class="feature-tip">We already know your business from building your site, so setup is on us.</span>
               </li>
               <li>
-                <span class="feature-dot dot-magenta"></span>
-                <span class="feature-text">Plugged into your Brechtland site</span>
+                <button type="button" class="feature-text" aria-expanded="false">Plugged into your Brechtland site</button>
                 <span class="feature-tip">Your website's quote form feeds your assistant, so every web lead gets a reply in under a minute.</span>
               </li>
               <li>
-                <span class="feature-dot dot-magenta"></span>
-                <span class="feature-text">Priority support, call or text anytime</span>
+                <button type="button" class="feature-text" aria-expanded="false">Priority support, call or text anytime</button>
                 <span class="feature-tip">A direct line to us. No tickets and no call center, just a real answer, fast.</span>
               </li>
             </ul>
@@ -648,16 +367,16 @@
       b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
     document.title = TAB_TITLES[name];
-    document.querySelector('.sa-topbar h3').textContent = '📋 ' + TAB_TITLES[name];
+    document.querySelector('.sa-topbar h3').textContent = TAB_TITLES[name];
     if (!keepHash) try { history.replaceState(null, '', location.pathname + location.search + (name === 'automation' ? '#automation' : '')); } catch (e) {}
   }
   showTab(location.hash === '#automation' ? 'automation' : 'website', true);
   window.addEventListener('hashchange', function () { showTab(location.hash === '#automation' ? 'automation' : 'website', true); });
 
-  function selectCard(card) {
-    document.querySelectorAll('.price-card').forEach(c => c.classList.remove('active'));
-    card.classList.add('active');
-  }
+  // Tap a feature to read what it means
+  document.querySelectorAll('.feature-text').forEach(function (b) {
+    b.addEventListener('click', function () { b.setAttribute('aria-expanded', b.parentNode.classList.toggle('open')); });
+  });
 
   // Rep credit: a rep's link (plans.brechtland.com/?repId=...) passes their ID
   // to Stripe as client_reference_id, so the sale auto credits to them in the
